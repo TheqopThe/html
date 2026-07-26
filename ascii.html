@@ -5,7 +5,6 @@
 <title>IMG2ASCII</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap');
-
 :root{
     --bg:#0d0f0d;
     --surface:#161c16;
@@ -22,9 +21,7 @@
     --danger:#ff6b6b;
     --warn:#ffcc44;
 }
-
 *{box-sizing:border-box;margin:0;padding:0;}
-
 body{
     background:var(--bg);
     color:var(--text);
@@ -34,7 +31,6 @@ body{
     max-width:700px;
     margin:0 auto;
 }
-
 h1{
     font-family:'Orbitron',monospace;
     font-size:1rem;
@@ -54,7 +50,6 @@ h1 .dot{
     box-shadow:0 0 12px var(--accent);
     flex-shrink:0;
 }
-
 .panel{
     background:var(--surface);
     border:1px solid var(--border);
@@ -72,10 +67,8 @@ h1 .dot{
     padding-bottom:8px;
     border-bottom:1px solid var(--border);
 }
-
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
-
 .field{display:flex;flex-direction:column;gap:5px;}
 .field > label{
     font-size:0.72rem;
@@ -90,7 +83,6 @@ h1 .dot{
     margin-top:2px;
     line-height:1.45;
 }
-
 input[type="number"], input[type="text"]{
     background:var(--input-bg);
     border:1px solid var(--border-bright);
@@ -107,7 +99,6 @@ input[type="number"]:focus, input[type="text"]:focus{
     border-color:var(--accent);
     box-shadow:0 0 0 2px var(--accent-dim);
 }
-
 .range-row{display:flex;align-items:center;gap:10px;}
 .range-row input[type="range"]{flex:1;}
 input[type="range"]{
@@ -135,8 +126,6 @@ input[type="range"]::-webkit-slider-thumb{
     min-width:36px;
     text-align:right;
 }
-
-/* ── Переключатель способов загрузки ── */
 .upload-tabs{
     display:flex;
     gap:5px;
@@ -164,16 +153,9 @@ input[type="range"]::-webkit-slider-thumb{
     color:var(--accent);
     border-color:var(--accent);
 }
-.upload-content-box{
-    display:none;
-}
-.upload-content-box.active{
-    display:block;
-}
-
-/* ── Radio option cards ── */
+.upload-content-box{display:none;}
+.upload-content-box.active{display:block;}
 .radio-group{display:flex;flex-direction:column;gap:7px;}
-
 .radio-card{
     display:flex;
     align-items:flex-start;
@@ -213,8 +195,6 @@ input[type="range"]::-webkit-slider-thumb{
     line-height:1.4;
 }
 .radio-card:has(input:checked){border-color:var(--accent);background:#1a2e1a;}
-
-/* ── Inline radio group ── */
 .radio-row{display:flex;flex-direction:column;gap:7px;}
 .radio-inline-card{
     display:flex;
@@ -247,8 +227,6 @@ input[type="range"]::-webkit-slider-thumb{
     line-height:1.38;
 }
 .radio-inline-card:has(input:checked){border-color:var(--accent);background:#1a2e1a;}
-
-/* ── Upload ── */
 .upload-zone{
     border:2px dashed var(--border-bright);
     border-radius:5px;
@@ -267,14 +245,10 @@ input[type="range"]::-webkit-slider-thumb{
 .upload-text{font-size:0.82rem;font-weight:700;color:var(--text-sub);letter-spacing:0.06em;}
 .upload-sub{font-size:0.68rem;color:var(--text-muted);margin-top:4px;}
 .file-name{font-size:0.8rem;color:var(--accent);margin-top:8px;display:none;font-weight:700;}
-
 #preview-wrap{display:none;margin-top:12px;text-align:center;}
 #preview-wrap img{max-height:140px;max-width:100%;border:1px solid var(--border-bright);border-radius:4px;}
 #preview-size{font-size:0.68rem;color:var(--text-muted);margin-top:5px;}
-
-/* ── Buttons ── */
 .btn-row{display:flex;gap:10px;margin-bottom:0;}
-
 #convert{
     flex:1;
     padding:13px;
@@ -292,7 +266,6 @@ input[type="range"]::-webkit-slider-thumb{
 }
 #convert:hover{background:#22642e;box-shadow:0 0 18px #4dff7c30;}
 #convert:active{background:#1a5c2e;}
-
 #copy-btn{
     padding:13px 20px;
     background:var(--surface2);
@@ -309,7 +282,6 @@ input[type="range"]::-webkit-slider-thumb{
 }
 #copy-btn:hover{border-color:var(--accent);color:var(--accent);background:#1a2e1a;}
 #copy-btn.copied{border-color:var(--accent);color:var(--accent);background:#1a3d1a;}
-
 .status{
     font-size:0.71rem;
     color:var(--text-muted);
@@ -320,7 +292,6 @@ input[type="range"]::-webkit-slider-thumb{
 .status.ok{color:var(--accent);}
 .status.err{color:var(--danger);}
 .status.warn{color:var(--warn);}
-
 .output-header{
     display:flex;align-items:center;justify-content:space-between;
     margin:14px 0 6px;
@@ -329,7 +300,6 @@ input[type="range"]::-webkit-slider-thumb{
     font-size:0.72rem;font-weight:700;color:var(--text-sub);
     letter-spacing:0.12em;text-transform:uppercase;
 }
-
 #output{
     width:100%;height:460px;
     background:#090e09;
@@ -346,7 +316,6 @@ input[type="range"]::-webkit-slider-thumb{
     line-height:1.25;
 }
 #output:focus{border-color:var(--accent);}
-
 .section-note{
     font-size:0.66rem;font-weight:700;
     color:var(--text-muted);letter-spacing:0.1em;
@@ -362,13 +331,11 @@ input[type="range"]::-webkit-slider-thumb{
 <div class="panel">
     <div class="panel-title">1 — Загрузить изображение</div>
     
-    <!-- Переключатель вкладок -->
     <div class="upload-tabs">
         <button class="upload-tab active" data-target="box-file">📁 Файл</button>
         <button class="upload-tab" data-target="box-url">🔗 Ссылка (URL)</button>
     </div>
 
-    <!-- Контент: Файл -->
     <div class="upload-content-box active" id="box-file">
         <div class="upload-zone">
             <input type="file" id="file" accept="image/*">
@@ -379,7 +346,6 @@ input[type="range"]::-webkit-slider-thumb{
         </div>
     </div>
 
-    <!-- Контент: Ссылка -->
     <div class="upload-content-box" id="box-url">
         <div class="field">
             <label for="url-input">Ссылка на изображение</label>
@@ -388,7 +354,6 @@ input[type="range"]::-webkit-slider-thumb{
         </div>
     </div>
 
-    <!-- Общий предпросмотр -->
     <div id="preview-wrap">
         <img id="preview-img" alt="предпросмотр">
         <div id="preview-size"></div>
@@ -417,7 +382,6 @@ input[type="range"]::-webkit-slider-thumb{
 <div class="panel">
     <div class="panel-title">3 — Стиль символов</div>
     <div class="radio-group">
-
         <label class="radio-card">
             <input type="radio" name="charmode" value="braille" checked>
             <span class="rc-text">
@@ -426,7 +390,6 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="rc-desc">Использует символы Юникода (⠀–⣿). Каждый символ содержит 8 суб-пикселей в сетке 2×4. Лучший вариант для табличек и книг в Minecraft.</span>
             </span>
         </label>
-
         <label class="radio-card">
             <input type="radio" name="charmode" value="IO">
             <span class="rc-text">
@@ -435,7 +398,6 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="rc-desc"><strong style="color:var(--accent)">I</strong> = тёмный пиксель, <strong style="color:var(--accent)">O</strong> = светлый пиксель. Простой и выразительный стиль.</span>
             </span>
         </label>
-
         <label class="radio-card">
             <input type="radio" name="charmode" value="O_only">
             <span class="rc-text">
@@ -444,7 +406,6 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="rc-desc">Каждый пиксель — символ <strong style="color:var(--accent)">O</strong>. Вся картинка передаётся цветовыми кодами.</span>
             </span>
         </label>
-
         <label class="radio-card">
             <input type="radio" name="charmode" value="I_only">
             <span class="rc-text">
@@ -453,7 +414,6 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="rc-desc">Каждый пиксель — символ <strong style="color:var(--accent)">I</strong>. Вся картинка передаётся цветовыми кодами.</span>
             </span>
         </label>
-
     </div>
 </div>
 
@@ -490,8 +450,29 @@ input[type="range"]::-webkit-slider-thumb{
 <!-- 5: Цвет -->
 <div class="panel">
     <div class="panel-title">5 — Цветовые коды</div>
-    <div class="radio-row">
+    
+    <div style="margin-bottom: 12px;">
+        <div class="section-note">Символ форматирования</div>
+        <div class="grid2">
+            <label class="radio-inline-card">
+                <input type="radio" name="prefixchar" value="&" checked>
+                <span class="ric-text">
+                    <span class="ric-name">&amp; (Амперсанд)</span>
+                    <span class="ric-desc">Для плагинов (&amp;x&amp;f&amp;f...)</span>
+                </span>
+            </label>
+            <label class="radio-inline-card">
+                <input type="radio" name="prefixchar" value="§">
+                <span class="ric-text">
+                    <span class="ric-name">§ (Параграф)</span>
+                    <span class="ric-desc">Ванильный формат (§x§f§f...)</span>
+                </span>
+            </label>
+        </div>
+    </div>
 
+    <div class="section-note">Тип палитры</div>
+    <div class="radio-row">
         <label class="radio-inline-card">
             <input type="radio" name="colormode" value="none">
             <span class="ric-text">
@@ -499,23 +480,20 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="ric-desc">Только символы, без каких-либо цветовых кодов.</span>
             </span>
         </label>
-
         <label class="radio-inline-card">
             <input type="radio" name="colormode" value="new" checked>
             <span class="ric-text">
                 <span class="ric-name">Новые цвета <span style="font-size:0.63rem;color:var(--text-muted);font-weight:400;">Minecraft 1.16+</span></span>
-                <span class="ric-desc">Полный RGB через коды §x — 16 миллионов цветов. Работает только начиная с версии 1.16.</span>
+                <span class="ric-desc">Полный RGB через коды — 16 миллионов цветов.</span>
             </span>
         </label>
-
         <label class="radio-inline-card">
             <input type="radio" name="colormode" value="legacy">
             <span class="ric-text">
                 <span class="ric-name">Устаревшие цвета <span style="font-size:0.63rem;color:var(--text-muted);font-weight:400;">Minecraft 1.15.2 и ниже</span></span>
-                <span class="ric-desc">16 фиксированных цветов (§0–§f). Для старых версий Minecraft.</span>
+                <span class="ric-desc">16 фиксированных цветов. Для старых версий.</span>
             </span>
         </label>
-
     </div>
 </div>
 
@@ -523,7 +501,6 @@ input[type="range"]::-webkit-slider-thumb{
 <div class="panel">
     <div class="panel-title">6 — Дизеринг (сглаживание градиентов)</div>
     <div class="radio-row">
-
         <label class="radio-inline-card">
             <input type="radio" name="dithermode" value="none">
             <span class="ric-text">
@@ -531,15 +508,13 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="ric-desc">Простое пороговое преобразование. Могут появляться полосы на градиентах.</span>
             </span>
         </label>
-
         <label class="radio-inline-card">
             <input type="radio" name="dithermode" value="atkinson" checked>
             <span class="ric-text">
                 <span class="ric-name">Дизеринг Аткинсона ✓</span>
-                <span class="ric-desc">Плавное рассеивание ошибок. Лучший вариант для большинства изображений. Включён по умолчанию.</span>
+                <span class="ric-desc">Плавное рассеивание ошибок. Лучший вариант для большинства изображений.</span>
             </span>
         </label>
-
         <label class="radio-inline-card">
             <input type="radio" name="dithermode" value="ordered">
             <span class="ric-text">
@@ -547,7 +522,6 @@ input[type="range"]::-webkit-slider-thumb{
                 <span class="ric-desc">Матрица Байера. Создаёт ретро-эффект в виде сетки точек.</span>
             </span>
         </label>
-
     </div>
 </div>
 
@@ -556,6 +530,7 @@ input[type="range"]::-webkit-slider-thumb{
     <button id="convert">▶ Конвертировать</button>
     <button id="copy-btn">⎘ Копировать</button>
 </div>
+
 <div class="status" id="status">Готово — загрузите изображение и нажмите «Конвертировать».</div>
 
 <!-- Вывод -->
@@ -566,19 +541,16 @@ input[type="range"]::-webkit-slider-thumb{
 
 <script>
 const DOT_TO_HEX = [0x1,0x8,0x2,0x10,0x4,0x20,0x40,0x80];
-
 const ORDERED_MATRIX = [
     0,128,192,64,
     48,176,240,112,
     32,160,224,96,
     16,144,208,80
 ];
-
 const R_SCALE = 0.2126;
 const G_SCALE = 0.7152;
 const B_SCALE = 0.0722;
 const CHAR_ASPECT_RATIO = 0.5;
-
 const MC_COLORS = {
     "0":[0,0,0], "1":[0,0,170], "2":[0,170,0], "3":[0,170,170],
     "4":[170,0,0], "5":[170,0,170], "6":[255,170,0], "7":[170,170,170],
@@ -601,12 +573,11 @@ const outputEl = document.getElementById("output");
 const copyBtn = document.getElementById("copy-btn");
 
 let naturalW = 0, naturalH = 0;
-let currentSourceType = "file"; // "file" или "url"
-let loadedImageObject = null; // Храним загруженный объект Image
+let currentSourceType = "file";
+let loadedImageObject = null;
 
 thresholdSlider.oninput = () => { thresholdDisplay.textContent = thresholdSlider.value; };
 
-// Логика переключения вкладок
 document.querySelectorAll(".upload-tab").forEach(tab => {
     tab.onclick = () => {
         document.querySelectorAll(".upload-tab").forEach(t => t.classList.remove("active"));
@@ -630,7 +601,6 @@ function resetPreview() {
     setStatus("Метод изменен. Ожидание изображения...", "");
 }
 
-// Загрузка через Файл
 fileInput.onchange = () => {
     const f = fileInput.files[0];
     if(!f) return;
@@ -640,7 +610,6 @@ fileInput.onchange = () => {
     loadImage(url, false);
 };
 
-// Загрузка через Ссылку
 urlInput.oninput = () => {
     const url = urlInput.value.trim();
     if(!url) {
@@ -654,7 +623,7 @@ urlInput.oninput = () => {
 function loadImage(src, isExternalUrl) {
     const img = new Image();
     if (isExternalUrl) {
-        img.crossOrigin = "Anonymous"; // Пытаемся обойти CORS для обработки пикселей в canvas
+        img.crossOrigin = "Anonymous";
     }
     img.onload = () => {
         naturalW = img.naturalWidth;
@@ -684,21 +653,21 @@ function setStatus(msg, type=""){
     statusEl.className = "status " + type;
 }
 
-function rgbToMinecraftHex(r,g,b){
+function rgbToMinecraftHex(r,g,b,p){
     const hex = r.toString(16).padStart(2,"0") +
                 g.toString(16).padStart(2,"0") +
                 b.toString(16).padStart(2,"0");
-    return "§x" + hex.toUpperCase().split("").map(c=>"§"+c).join("");
+    return p + "x" + hex.toUpperCase().split("").map(c => p + c).join("");
 }
 
-function nearestLegacyColor(r,g,b){
+function nearestLegacyColor(r,g,b,p){
     let best="f", bestDist=Infinity;
     for(const code in MC_COLORS){
         const [cr,cg,cb]=MC_COLORS[code];
         const d=(r-cr)**2+(g-cg)**2+(b-cb)**2;
         if(d<bestDist){bestDist=d;best=code;}
     }
-    return "§"+best;
+    return p + best;
 }
 
 function atkinson(graymap,width,height,threshold){
@@ -728,35 +697,32 @@ function simpleChar(mode,isOn){
 }
 
 document.getElementById("convert").onclick = () => {
-    if(!loadedImageObject){ 
-        setStatus(currentSourceType === "file" ? "Изображение не выбрано. Сначала загрузите файл." : "Укажите корректную ссылку на изображение.", "err"); 
-        return; 
+    if(!loadedImageObject){
+         setStatus(currentSourceType === "file" ? "Изображение не выбрано. Сначала загрузите файл." : "Укажите корректную ссылку на изображение.", "err");
+         return;
     }
-
     const quality    = parseInt(document.getElementById("quality").value) || 5;
     const threshold  = parseInt(thresholdSlider.value);
     const horizGap   = parseInt(document.getElementById("horiz-gap").value) || 0;
     const vertGap    = parseInt(document.getElementById("vert-gap").value) || 0;
     const charMode   = document.querySelector('input[name="charmode"]:checked').value;
     const colorMode  = document.querySelector('input[name="colormode"]:checked').value;
+    const prefixChar = document.querySelector('input[name="prefixchar"]:checked').value;
     const ditherMode = document.querySelector('input[name="dithermode"]:checked').value;
-
+    
     const useColors  = colorMode !== "none";
     const useLegacy  = colorMode === "legacy";
     const useAtkinson= ditherMode === "atkinson";
     const useOrdered = ditherMode === "ordered";
-
     const targetImgW = parseInt(dimW.value) || naturalW;
     const targetImgH = parseInt(dimH.value) || naturalH;
 
     setStatus("Конвертация — пожалуйста, подождите...", "warn");
 
-    // Обертка в setTimeout, чтобы интерфейс успел обновиться перед тяжелыми вычислениями
     setTimeout(() => {
         try {
             const canvas = document.createElement("canvas");
             const ctx = canvas.getContext("2d");
-
             let cellHeight=0,cellWidth,cellRows,cellCols;
             do{
                 cellHeight++;
@@ -766,7 +732,6 @@ document.getElementById("convert").onclick = () => {
             }while((cellCols+1)*cellRows > quality*1000);
 
             const isBraille = charMode === "braille";
-
             const targetHeight = isBraille ? (cellRows*4)+((cellRows-1)*horizGap) : cellRows;
             const targetWidth  = isBraille ? (cellCols*2)+((cellCols-1)*vertGap)  : cellCols;
 
@@ -786,7 +751,6 @@ document.getElementById("convert").onclick = () => {
                 graymap=atkinson(graymap,targetWidth,targetHeight,threshold);
 
             let output="";
-
             if(isBraille){
                 for(let charY=0;charY<cellRows;charY++){
                     for(let charX=0;charX<cellCols;charX++){
@@ -801,19 +765,20 @@ document.getElementById("convert").onclick = () => {
                             if(useOrdered) lt+=ORDERED_MATRIX[(charX%2)*8+pip]-127;
                             if(shade>lt) character+=DOT_TO_HEX[pip];
                             const [r,g,b]=colors[px];
-                            avgR+=r;avgG+=g;avgB+=b;count++;
+                            avgR+=r; avgG+=g; avgB+=b; count++;
                         }
                         avgR=Math.floor(avgR/count);
                         avgG=Math.floor(avgG/count);
                         avgB=Math.floor(avgB/count);
                         const char=String.fromCharCode(character);
+                        
                         if(useColors){
-                            output+=(useLegacy?nearestLegacyColor(avgR,avgG,avgB):rgbToMinecraftHex(avgR,avgG,avgB))+char;
+                            output += (useLegacy ? nearestLegacyColor(avgR,avgG,avgB,prefixChar) : rgbToMinecraftHex(avgR,avgG,avgB,prefixChar)) + char;
                         } else {
-                            output+=char;
+                            output += char;
                         }
                     }
-                    output+="\n";
+                    output += "\n";
                 }
             } else {
                 for(let y=0;y<cellRows;y++){
@@ -826,21 +791,18 @@ document.getElementById("convert").onclick = () => {
                         const isOn=shade>lt;
                         const char=simpleChar(charMode,isOn);
                         const [r,g,b]=colors[px];
+                        
                         if(useColors){
-                            output+=(useLegacy?nearestLegacyColor(r,g,b):rgbToMinecraftHex(r,g,b))+char;
+                            output += (useLegacy ? nearestLegacyColor(r,g,b,prefixChar) : rgbToMinecraftHex(r,g,b,prefixChar)) + char;
                         } else {
-                            output+=char;
+                            output += char;
                         }
                     }
-                    output+="\n";
+                    output += "\n";
                 }
             }
-
-            outputEl.value=output;
-            setStatus(
-                "Готово! " + cellCols + "×" + cellRows + " символов — источник " + targetImgW + "×" + targetImgH + " пкс",
-                "ok"
-            );
+            outputEl.value = output;
+            setStatus("Готово! " + cellCols + "×" + cellRows + " символов — источник " + targetImgW + "×" + targetImgH + " пкс", "ok");
         } catch(e) {
             console.error(e);
             setStatus("Критическая ошибка скрипта. Возможно, защита CORS на стороне сайта-донора изображения.", "err");
@@ -865,5 +827,6 @@ copyBtn.onclick = () => {
     });
 };
 </script>
+
 </body>
 </html>
