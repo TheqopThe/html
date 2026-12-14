@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор 5×5</title>
+  <style>
+    :root {
+      --md-sys-color-surface: #ffffff;
+      --md-sys-color-surface-container: #eceef2;
+      --md-sys-color-surface-container-high: #e1e4ea;
+      --md-sys-color-on-surface: #1b1b1f;
+      --md-sys-color-primary: #a8c7fa;
+      --md-sys-color-on-primary: #062e6f;
+      --slider-track-width: 34px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: var(--md-sys-color-surface);
+      overflow: hidden;
+    }
+
+    .speed-strip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--slider-track-width);
+      background: #e6e8ec;
+      cursor: ns-resize;
+      touch-action: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .speed-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: #000000;
+      pointer-events: none;
+      will-change: height;
+    }
+
+    .speed-readout {
+      position: fixed;
+      left: calc(var(--slider-track-width) + 12px);
+      bottom: 16px;
+      z-index: 25;
+      padding: 6px 12px;
+      border-radius: 14px;
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+    }
+
+    canvas#gridCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .actions {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 16px;
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-radius 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--md-sys-color-surface-container-high);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      background: #1b1b1f;
+      color: #ffffff;
+      border-radius: 22px;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .preset-group {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      background: var(--md-sys-color-surface-container);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .preset-btn {
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .preset-btn:hover {
+      background: var(--md-sys-color-surface-container-high);
+    }
+
+    .preset-btn:active {
+      transform: scale(0.95);
+    }
+
+    .preset-btn.selected {
+      background: #1b1b1f;
+      color: #ffffff;
+    }
+
+    .disclaimer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #1f2228;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .disclaimer-overlay.hidden {
+      display: none;
+    }
+
+    .disclaimer-card {
+      width: min(560px, 100%);
+      background: #272b33;
+      color: #f2f4f8;
+      border-radius: 28px;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .disclaimer-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #363c47;
+      color: #a8c7fa;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .disclaimer-text {
+      font-size: clamp(18px, 2.4vw, 22px);
+      line-height: 1.5;
+      font-weight: 500;
+      max-width: 460px;
+    }
+
+    .confirm-btn {
+      border: none;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 30px;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .confirm-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .confirm-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="speed-strip" id="speedStrip" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="speed-fill" id="speedFill"></div>
+    </div>
+
+    <div class="speed-readout" id="speedReadout">0%</div>
+
+    <div class="stage">
+      <canvas id="gridCanvas"></canvas>
+    </div>
+
+    <div class="actions">
+      <button class="icon-btn" id="brushBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37-1.34-1.34a.996.996 0 0 0-1.41 0L9 12.25 11.75 15l8.96-8.96a.996.996 0 0 0 0-1.41z"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="resetBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="spinBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 5v14"/>
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="preset-group" id="presetGroup" role="radiogroup">
+      <button class="preset-btn" type="button" data-speed="98" aria-checked="false">98</button>
+      <button class="preset-btn selected" type="button" data-speed="97" aria-checked="true">97</button>
+      <button class="preset-btn" type="button" data-speed="96" aria-checked="false">96</button>
+      <button class="preset-btn" type="button" data-speed="95" aria-checked="false">95</button>
+    </div>
+
+    <div class="disclaimer-overlay" id="disclaimerOverlay">
+      <div class="disclaimer-card">
+        <div class="disclaimer-badge">i</div>
+        <p class="disclaimer-text">Внимание, Я не поддерживаю что тут вы будете рисовать и если дефолтная фигура крутится</p>
+        <button class="confirm-btn" id="confirmBtn" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GRID_SIZE = 5;
+    const DEFAULT_CELLS = [
+      [1, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0],
+      [1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 1],
+      [0, 0, 0, 0, 1]
+    ];
+
+    let grid = cloneDefaultGrid();
+    let speedRatio = 0;
+    let actionPresetPercent = 97;
+    let angle = 0;
+    let brushEnabled = false;
+    let hoveredCell = null;
+
+    let draggingSlider = false;
+    let sliderPointerId = null;
+
+    let isPainting = false;
+    let paintPointerId = null;
+    let paintValue = 1;
+    let lastPaintedCell = null;
+
+    let lastTimestamp = performance.now();
+    let boardSize = 360;
+
+    const canvas = document.getElementById("gridCanvas");
+    const ctx = canvas.getContext("2d");
+    const speedStrip = document.getElementById("speedStrip");
+    const speedFill = document.getElementById("speedFill");
+    const speedReadout = document.getElementById("speedReadout");
+    const brushBtn = document.getElementById("brushBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const spinBtn = document.getElementById("spinBtn");
+    const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+    const disclaimerOverlay = document.getElementById("disclaimerOverlay");
+    const confirmBtn = document.getElementById("confirmBtn");
+
+    function cloneDefaultGrid() {
+      return DEFAULT_CELLS.map((row) => row.slice());
+    }
+
+    function setSpeedRatio(next) {
+      speedRatio = Math.max(0, Math.min(1, next));
+      const pct = Math.round(speedRatio * 100);
+      speedFill.style.height = (speedRatio * 100).toFixed(3) + "%";
+      speedStrip.setAttribute("aria-valuenow", String(pct));
+      speedReadout.textContent = pct + "%";
+    }
+
+    function setActionPreset(percent) {
+      actionPresetPercent = percent;
+      for (const btn of presetButtons) {
+        const isSelected = Number(btn.dataset.speed) === percent;
+        btn.classList.toggle("selected", isSelected);
+        btn.setAttribute("aria-checked", String(isSelected));
+      }
+    }
+
+    function angularVelocityRadPerSec(t) {
+      if (t <= 0.0005) return 0;
+      const maxRadPerSec = 180;
+      return (Math.expm1(t * 4.4) / Math.expm1(4.4)) * maxRadPerSec;
+    }
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      boardSize = Math.min(w, h) * 0.56;
+    }
+
+    function getCellFromClientPoint(clientX, clientY) {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+
+      const cos = Math.cos(-angle);
+      const sin = Math.sin(-angle);
+      const lx = dx * cos - dy * sin;
+      const ly = dx * sin + dy * cos;
+
+      const half = boardSize / 2;
+      if (lx < -half || lx >= half || ly < -half || ly >= half) {
+        return null;
+      }
+
+      const cellSize = boardSize / GRID_SIZE;
+      const col = Math.floor((lx + half) / cellSize);
+      const row = Math.floor((ly + half) / cellSize);
+      if (row < 0 || row >= GRID_SIZE || col < 0 || col >= GRID_SIZE) {
+        return null;
+      }
+      return { row, col };
+    }
+
+    function paintLine(fromCell, toCell, value) {
+      let x0 = fromCell.col;
+      let y0 = fromCell.row;
+      const x1 = toCell.col;
+      const y1 = toCell.row;
+      const dx = Math.abs(x1 - x0);
+      const dy = Math.abs(y1 - y0);
+      const sx = x0 < x1 ? 1 : -1;
+      const sy = y0 < y1 ? 1 : -1;
+      let err = dx - dy;
+
+      while (true) {
+        grid[y0][x0] = value;
+        if (x0 === x1 && y0 === y1) break;
+        const e2 = 2 * err;
+        if (e2 > -dy) {
+          err -= dy;
+          x0 += sx;
+        }
+        if (e2 < dx) {
+          err += dx;
+          y0 += sy;
+        }
+      }
+    }
+
+    function render(now) {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTimestamp) / 1000));
+      lastTimestamp = now;
+
+      const omega = angularVelocityRadPerSec(speedRatio);
+      if (omega > 0) {
+        angle += omega * dt;
+      }
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(angle);
+
+      const half = boardSize / 2;
+      const cellSize = boardSize / GRID_SIZE;
+      const bleed = 0.75;
+
+      ctx.fillStyle = "#000000";
+      ctx.beginPath();
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (grid[r][c] === 1) {
+            const x = -half + c * cellSize - bleed;
+            const y = -half + r * cellSize - bleed;
+            const size = cellSize + bleed * 2;
+            ctx.rect(x, y, size, size);
+          }
+        }
+      }
+      ctx.fill();
+
+      if (brushEnabled && hoveredCell) {
+        const hx = -half + hoveredCell.col * cellSize;
+        const hy = -half + hoveredCell.row * cellSize;
+        ctx.strokeStyle = grid[hoveredCell.row][hoveredCell.col] === 1
+          ? "rgba(255, 255, 255, 0.78)"
+          : "rgba(0, 0, 0, 0.36)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(hx + 0.75, hy + 0.75, cellSize - 1.5, cellSize - 1.5);
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    function updateSliderFromPointer(clientY) {
+      const rect = speedStrip.getBoundingClientRect();
+      const ratio = 1 - (clientY - rect.top) / rect.height;
+      setSpeedRatio(ratio);
+    }
+
+    speedStrip.addEventListener("pointerdown", (e) => {
+      draggingSlider = true;
+      sliderPointerId = e.pointerId;
+      speedStrip.setPointerCapture(e.pointerId);
+      updateSliderFromPointer(e.clientY);
+    });
+
+    speedStrip.addEventListener("pointermove", (e) => {
+      if (!draggingSlider || e.pointerId !== sliderPointerId) return;
+      updateSliderFromPointer(e.clientY);
+    });
+
+    function stopSliderDrag(e) {
+      if (e.pointerId !== sliderPointerId) return;
+      draggingSlider = false;
+      sliderPointerId = null;
+    }
+
+    speedStrip.addEventListener("pointerup", stopSliderDrag);
+    speedStrip.addEventListener("pointercancel", stopSliderDrag);
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!brushEnabled || e.button !== 0) return;
+      const cell = getCellFromClientPoint(e.clientX, e.clientY);
+      hoveredCell = cell;
+      if (!cell) return;
+
+      isPainting = true;
+      paintPointerId = e.pointerId;
+      canvas.setPointerCapture(e.pointerId);
+      paintValue = grid[cell.row][cell.col] === 1 ? 0 : 1;
+      grid[cell.row][cell.col] = paintValue;
+      lastPaintedCell = cell;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!brushEnabled) {
+        hoveredCell = null;
+        return;
+      }
+      const cell = getCellFromClientPoint(e.clientX, e.clientY);
+      hoveredCell = cell;
+
+      if (isPainting && e.pointerId === paintPointerId && cell) {
+        if (lastPaintedCell) {
+          paintLine(lastPaintedCell, cell, paintValue);
+        } else {
+          grid[cell.row][cell.col] = paintValue;
+        }
+        lastPaintedCell = cell;
+      }
+    });
+
+    function stopPainting(e) {
+      if (e.pointerId !== paintPointerId) return;
+      isPainting = false;
+      paintPointerId = null;
+      lastPaintedCell = null;
+    }
+
+    canvas.addEventListener("pointerup", stopPainting);
+    canvas.addEventListener("pointercancel", stopPainting);
+
+    canvas.addEventListener("pointerleave", () => {
+      if (!isPainting) {
+        hoveredCell = null;
+      }
+    });
+
+    brushBtn.addEventListener("click", () => {
+      brushEnabled = !brushEnabled;
+      brushBtn.classList.toggle("active", brushEnabled);
+      brushBtn.setAttribute("aria-pressed", String(brushEnabled));
+      canvas.style.cursor = brushEnabled ? "crosshair" : "default";
+      if (!brushEnabled) {
+        hoveredCell = null;
+        isPainting = false;
+        lastPaintedCell = null;
+      }
+    });
+
+    for (const btn of presetButtons) {
+      btn.addEventListener("click", () => {
+        setActionPreset(Number(btn.dataset.speed));
+      });
+    }
+
+    resetBtn.addEventListener("click", () => {
+      grid = cloneDefaultGrid();
+      setSpeedRatio(actionPresetPercent / 100);
+    });
+
+    spinBtn.addEventListener("click", () => {
+      setSpeedRatio(actionPresetPercent / 100);
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      disclaimerOverlay.classList.add("hidden");
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    setSpeedRatio(0);
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
